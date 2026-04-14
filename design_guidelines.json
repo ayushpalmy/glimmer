@@ -1,0 +1,188 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 5 (Jewel & Luxury)",
+  "colors": {
+    "background": "#0D0D0D",
+    "surface": "#1A1A1A",
+    "surfaceHighlight": "#262626",
+    "primaryAccent": "#C9A84C",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#888888",
+    "border": "#333333",
+    "error": "#FF3B30",
+    "success": "#34C759"
+  },
+  "typography": {
+    "headingFont": "Playfair Display",
+    "bodyFont": "DM Sans",
+    "scales": {
+      "h1": { "fontSize": 40, "lineHeight": 48, "fontFamily": "Playfair Display", "letterSpacing": 0.5 },
+      "h2": { "fontSize": 32, "lineHeight": 40, "fontFamily": "Playfair Display", "letterSpacing": 0.5 },
+      "h3": { "fontSize": 24, "lineHeight": 32, "fontFamily": "Playfair Display", "letterSpacing": 0.5 },
+      "body": { "fontSize": 16, "lineHeight": 24, "fontFamily": "DM Sans" },
+      "caption": { "fontSize": 12, "lineHeight": 16, "fontFamily": "DM Sans" },
+      "button": { "fontSize": 16, "fontWeight": "600", "fontFamily": "DM Sans", "letterSpacing": 0.5 }
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "radii": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "full": 9999
+  },
+  "components": {
+    "Button": {
+      "primary": {
+        "backgroundColor": "#C9A84C",
+        "color": "#0D0D0D",
+        "borderRadius": 9999,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "secondary": {
+        "backgroundColor": "transparent",
+        "borderWidth": 1,
+        "borderColor": "#C9A84C",
+        "color": "#C9A84C",
+        "borderRadius": 9999,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24
+      },
+      "interactions": {
+        "activeScale": 0.97,
+        "glow": {
+          "shadowColor": "#C9A84C",
+          "shadowOffset": { "width": 0, "height": 4 },
+          "shadowOpacity": 0.4,
+          "shadowRadius": 10,
+          "elevation": 8
+        }
+      }
+    },
+    "Card": {
+      "backgroundColor": "#1A1A1A",
+      "borderRadius": 16,
+      "padding": 16,
+      "borderColor": "#333333",
+      "borderWidth": 1
+    },
+    "Input": {
+      "backgroundColor": "#1A1A1A",
+      "borderColor": "#333333",
+      "borderWidth": 1,
+      "borderRadius": 12,
+      "padding": 16,
+      "color": "#FFFFFF",
+      "placeholderTextColor": "#888888"
+    },
+    "PhotoUploadZone": {
+      "borderStyle": "dashed",
+      "borderColor": "#C9A84C",
+      "borderWidth": 2,
+      "borderRadius": 16,
+      "backgroundColor": "rgba(201, 168, 76, 0.05)",
+      "alignItems": "center",
+      "justifyContent": "center"
+    }
+  },
+  "screens": {
+    "/login": {
+      "layout": "FullScreen",
+      "elements": [
+        "Large Logo (Gold, Playfair Display)",
+        "Tagline: 'Try on any look. Instantly.'",
+        "Google Sign-In Button (Gold filled)",
+        "Privacy Text (Small, Grey)"
+      ]
+    },
+    "/home": {
+      "layout": "SafeArea, ScrollView",
+      "elements": [
+        "Top bar: Logo + User Avatar (32px circle)",
+        "Photo Upload Zone (Dashed gold border)",
+        "Photo tips text",
+        "10 Quick Look buttons in 2-column grid",
+        "Hex color picker input",
+        "Reference photo upload + checkbox",
+        "Generate Look CTA Button (Gold)"
+      ]
+    },
+    "/result": {
+      "layout": "SafeArea, ScrollView",
+      "elements": [
+        "Before/After image slider (draggable divider)",
+        "Style name in Gold",
+        "AI Generated label",
+        "Action Buttons: Download, Share, Try Another Look, Report",
+        "Blurred state with lock overlay for free users",
+        "Cycling loading messages"
+      ]
+    },
+    "/plans": {
+      "layout": "SafeArea, ScrollView",
+      "elements": [
+        "Heading: 'Choose Your Look Plan'",
+        "Currency Toggle: India (₹) / Global ($)",
+        "Plan Cards",
+        "Current Plan highlight (Gold border)"
+      ]
+    },
+    "/looks": {
+      "layout": "SafeArea, FlatList",
+      "elements": [
+        "Heading: 'My Looks'",
+        "2-column grid of past results",
+        "Free tier cards blurred with upgrade overlay",
+        "Empty state"
+      ]
+    },
+    "/profile": {
+      "layout": "SafeArea, ScrollView",
+      "elements": [
+        "User info: Pic, Name, Email, Plan badge",
+        "Stats card",
+        "Upgrade/Manage buttons",
+        "Privacy info",
+        "Delete account, Sign out"
+      ]
+    }
+  },
+  "microInteractions": {
+    "buttons": "Scale down to 0.97 on press using Pressable",
+    "glow": "Gold shadow effect for active or selected states",
+    "loading": "Skeleton shimmer effect for images and cards",
+    "navigation": "Active tab icons get gold fill and slight bounce"
+  },
+  "media": {
+    "login_background": "https://images.unsplash.com/photo-1774481528970-41e591147018?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBiZWF1dHklMjBwb3J0cmFpdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NjE3MTEzNHww&ixlib=rb-4.1.0&q=85",
+    "sample_reference_makeup": "https://images.unsplash.com/photo-1758738181122-73379c806154?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBiZWF1dHklMjBwb3J0cmFpdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NjE3MTEzNHww&ixlib=rb-4.1.0&q=85",
+    "sample_before_makeup": "https://images.unsplash.com/photo-1516307318288-46d4194fe79e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjA1NzV8MHwxfHNlYXJjaHwzfHxiZWZvcmUlMjBhbmQlMjBhZnRlciUyMG1ha2V1cCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NjE3MTEzNHww&ixlib=rb-4.1.0&q=85",
+    "sample_after_makeup": "https://images.unsplash.com/photo-1662222445732-76208e42ea07?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjA1NzV8MHwxfHNlYXJjaHwyfHxiZWZvcmUlMjBhbmQlMjBhZnRlciUyMG1ha2V1cCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NjE3MTEzNHww&ixlib=rb-4.1.0&q=85",
+    "sample_look_1": "https://images.unsplash.com/photo-1759930290180-1e876dbcd998?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBiZWF1dHklMjBwb3J0cmFpdCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NjE3MTEzNHww&ixlib=rb-4.1.0&q=85"
+  },
+  "testing": {
+    "attributes": "Add testID to all interactive elements, e.g. testID='login-google-button' since it's React Native."
+  },
+  "instructions_to_main_agent": [
+    "Use expo-font to load Playfair Display and DM Sans. Use system fonts as fallback during loading.",
+    "Use StyleSheet.create for all styling. No web CSS or Tailwind.",
+    "For icons, use @expo/vector-icons.",
+    "Implement the 'Before/After' slider using PanResponder and Animated APIs to drag a divider over overlapping images.",
+    "Skeleton loading can be simulated using Animated/Reanimated loops changing opacity.",
+    "Use react-native-safe-area-context to handle notches.",
+    "Implement bottom tab navigation using expo-router Tabs.",
+    "For the custom color picker, you can use a basic grid of colored boxes.",
+    "For blurring the images for free users, use Expo BlurView.",
+    "Always use testID instead of data-testid since this is React Native."
+  ]
+}
