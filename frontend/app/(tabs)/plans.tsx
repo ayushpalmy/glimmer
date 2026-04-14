@@ -95,7 +95,6 @@ export default function PlansScreen() {
           <View style={styles.plansContainer}>
             {currentPlans.map((plan, i) => {
               const isCurrent = plan.name.toLowerCase() === userPlan;
-              const isPro = plan.name.toLowerCase() === 'pro';
               return (
                 <Pressable
                   key={i}
@@ -103,14 +102,8 @@ export default function PlansScreen() {
                   style={[
                     styles.planCard,
                     isCurrent && styles.planCardCurrent,
-                    isPro && styles.planCardPro,
                   ]}
                 >
-                  {isPro && (
-                    <View style={styles.popularBadge}>
-                      <Text style={styles.popularText}>MOST POPULAR</Text>
-                    </View>
-                  )}
                   <Text style={styles.planName}>{plan.name}</Text>
                   <View style={styles.priceRow}>
                     <Text style={styles.planSymbol}>{plan.symbol}</Text>
@@ -214,28 +207,6 @@ const styles = StyleSheet.create({
   },
   planCardCurrent: {
     borderColor: COLORS.gold,
-    shadowColor: COLORS.gold,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  planCardPro: {
-    borderColor: COLORS.gold,
-    backgroundColor: 'rgba(201,168,76,0.06)',
-  },
-  popularBadge: {
-    backgroundColor: COLORS.gold,
-    borderRadius: RADII.full,
-    paddingVertical: 4,
-    paddingHorizontal: 12,
-    marginBottom: SPACING.sm,
-  },
-  popularText: {
-    fontFamily: 'DMSans_700Bold',
-    fontSize: 10,
-    color: COLORS.background,
-    letterSpacing: 1,
   },
   planName: {
     fontFamily: 'PlayfairDisplay_700Bold',

@@ -1,9 +1,9 @@
-import { View, Text, StyleSheet, Pressable, ScrollView, Image, Animated, Share, Platform } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, Image, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { COLORS, SPACING, RADII } from '../src/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const LOADING_MESSAGES = [
   'Analyzing your features...',
@@ -25,7 +25,6 @@ export default function ResultScreen() {
   const [loading, setLoading] = useState(true);
   const [msgIndex, setMsgIndex] = useState(0);
   const [sliderPos, setSliderPos] = useState(0.5);
-  const fadeAnim = useRef(new Animated.Value(0)).current;
   const isFree = params.plan === 'free';
 
   // Loading simulation
@@ -43,16 +42,6 @@ export default function ResultScreen() {
 
     return () => clearInterval(interval);
   }, []);
-
-  useEffect(() => {
-    if (!loading) {
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 400,
-        useNativeDriver: true,
-      }).start();
-    }
-  }, [loading]);
 
   const handleShare = useCallback(async () => {
     try {
@@ -87,8 +76,7 @@ export default function ResultScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <Animated.ScrollView
-        style={{ opacity: fadeAnim }}
+      <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
@@ -207,7 +195,7 @@ export default function ResultScreen() {
         </Pressable>
 
         <View style={{ height: 32 }} />
-      </Animated.ScrollView>
+      </ScrollView>
     </SafeAreaView>
   );
 }
